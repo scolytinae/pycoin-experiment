@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<head>
+<style>
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+.coins-table-row.green-coin {
+    background-color: #BBFFBB;
+}
+.coins-table-row.red-coin {
+    background-color: #FFBBBB;
+}
+</style>
+</head>
+<body>
+    <h3>Какая-то статистика по монетам:</h3>
+    <table class="coins-table">
+        <tr>
+            <th>Coin name</th>
+            <th>Coin price, $</th>
+            <th>Coin price change (24h)</th>
+            <th>Coin total volume</th>
+        </tr>
+
+        <tr class="coins-table-row red-coin">
+            <td>Bitcoin</td>
+            <td>80764.0</td>
+            <td>-59.048750755391666</td>
+            <td>37949339364.0</td>
+        </tr>
+
+        <tr class="coins-table-row red-coin">
+            <td>Ethereum</td>
+            <td>2311.26</td>
+            <td>-16.375290559788027</td>
+            <td>21965166850.0</td>
+        </tr>
+
+        <tr class="coins-table-row green-coin">
+            <td>Solana</td>
+            <td>94.63</td>
+            <td>0.693689</td>
+            <td>4733740200.0</td>
+        </tr>
+
+    </table>
+</body>

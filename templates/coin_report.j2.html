@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<head>
+<style>
+table, th, td {
+    border: 1px solid black;
+    border-collapse: collapse;
+}
+.coins-table-row.green-coin {
+    background-color: #BBFFBB;
+}
+.coins-table-row.red-coin {
+    background-color: #FFBBBB;
+}
+</style>
+</head>
+<body>
+    <h3>Какая-то статистика по монетам:</h3>
+    <table class="coins-table">
+        <tr>
+            <th>Coin name</th>
+            <th>Coin price, $</th>
+            <th>Coin price change (24h)</th>
+            <th>Coin total volume</th>
+        </tr>
+{% for coin in coins %}
+        <tr class="coins-table-row {{ 'green-coin' if coin.usd_24h_change > 0 else 'red-coin' }}">
+            <td>{{ coin.coin_name }}</td>
+            <td>{{ coin.usd_price }}</td>
+            <td>{{ coin.usd_24h_change }}</td>
+            <td>{{ coin.usd_total_volume }}</td>
+        </tr>
+{% endfor %}
+    </table>
+</body>
