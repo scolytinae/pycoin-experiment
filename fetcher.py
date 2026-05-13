@@ -23,7 +23,10 @@ class CoinGeckoFetcher:
                 data = await response.json()
                 logging.debug(f"Coin response: {data}")
 
-                if type(data) is not list:
+                if not data:
+                    return None
+
+                if not isinstance(data, list):
                     return None
 
                 data_item = data[0]
