@@ -66,6 +66,8 @@ class DatabaseSqliteUsager:
                     coin_id, max(tm) as max_tm 
                 from 
                     coin_info
+                group by
+                    coin_id
             )
             select 
                 c.coin_id,
@@ -76,7 +78,9 @@ class DatabaseSqliteUsager:
                 c.coin_total_volume
             from 
                 coin_info c
-            join max_tm_coin mc on mc.max_tm = c.tm
+            join max_tm_coin mc on 
+                mc.coin_id = c.coin_id and
+                mc.max_tm = c.tm 
         """
         
         async with aiosqlite.connect(self._database_file_path) as db:
