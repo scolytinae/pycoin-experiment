@@ -15,7 +15,7 @@ async def generate_report(report_file_name: str):
     reporter = ReportRenderer()
     db_usager = DatabaseSqliteUsager(database_file)
     if not db_usager.db_exists():
-        logging.warn(f"Database with coins not exists! File: {database_file}")
+        logging.warning(f"Database with coins not exists! File: {database_file}")
         return
 
     coins = await db_usager.get_coins()
