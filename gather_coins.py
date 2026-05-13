@@ -6,8 +6,6 @@ from fetcher import CoinGeckoFetcher
 
 logging.basicConfig(level=logging.DEBUG)
 
-from dotenv import dotenv_values
-
 config = {
     **dotenv_values(".env"),         # public
     **dotenv_values(".env.secret")   # private keys
